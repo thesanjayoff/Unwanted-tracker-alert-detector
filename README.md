@@ -197,7 +197,7 @@ cd scanner
 python -m venv .venv
 .venv\Scripts\activate
 pip install -e ".[dev]"
-pytest                      # 49 tests
+pytest                      # 53 tests
 nizhal-scan --help
 ```
 
@@ -241,7 +241,7 @@ Android Studio nor an Android SDK installed.
 
 | Suite | Count | What it covers |
 |---|---|---|
-| Python (`pytest`) | 49 | parsers (incl. Hypothesis fuzzing), identity linking, detection scoring (incl. a Hypothesis fuzz test that found the bug above), storage, replay, bleak adapter, end-to-end engine |
+| Python (`pytest`) | 53 | parsers (incl. Hypothesis fuzzing), identity linking, detection scoring (incl. a Hypothesis fuzz test that found the bug above), storage, replay, bleak adapter, end-to-end engine, the evaluation harness itself |
 | Kotlin `ble-parsers` | 20 | Apple/Google parsers, registry dispatch, a 25,000+-iteration hand-rolled fuzz test |
 | Kotlin `detection-core` | 22 | identity linking (incl. the 3 bugs described below), detection scoring across the synthetic scenarios, a fuzz test (the one that found the haversine bug) |
 
@@ -253,6 +253,35 @@ the wrong pool, and exact-fingerprint reactivation being incorrectly
 subject to heuristic distance/time limits.
 
 ---
+
+## The evaluation harness that *is* runnable (`nizhal-scan evaluate`)
+
+`scanner/nizhal_scanner/evaluation.py` (`nizhal-scan evaluate`) is the
+part of the spec's evaluation plan that doesn't need real hardware: it
+re-runs the detection engine incrementally over each synthetic scenario
+to measure actual time-to-alert (how many hours of synthetic sightings
+it took to reach `note`/`warning`/`urgent`), and runs a 2,000+-trial
+random sweep over "nothing's-wrong" days (many random seeds of the
+shared-bus-ride and office-day scenarios) to estimate a false-alarm
+*floor*. A sample run at the `balanced` preset:
+
+```
+- following on foot: urgent (confidence 85%), time-to-urgent: 1.7h
+- followed after leaving a bus: urgent (confidence 85%), time-to-urgent: 2.0h
+- vehicle-attached tracker: urgent (confidence 85%), time-to-urgent: 2.0h
+- intermittent / shielded tracker: urgent (confidence 85%), time-to-urgent: 20.0h
+- stationary-only tracker: note (confidence 35%), never reaches warning
+- unregistered tracker left at home: note (confidence 30%), never reaches warning
+
+Silence-expected scenarios: shared bus ride and office day both stay at 'none'.
+False-alarm sweep: 0.0% of 'nothing's wrong' trials reached 'warning' or above.
+```
+
+This is real output from real code, not a projection — but it is still
+synthetic data describing the algorithm's own behavior against its own
+test scenarios, not a measurement of real-world false-alarm rate. See
+the module's own docstring and the limitations below for exactly what
+it does and doesn't prove.
 
 ## Known limitations (read this before trusting an evaluation claim)
 

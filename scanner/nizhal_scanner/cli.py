@@ -161,6 +161,20 @@ def cmd_demo(args) -> int:
     return 0
 
 
+def cmd_evaluate(args) -> int:
+    """Runs the synthetic-data evaluation harness -- see evaluation.py's
+    module docstring for what this does and doesn't prove."""
+    from nizhal_scanner.evaluation import format_report
+
+    report = format_report(sensitivity=args.sensitivity, seeds_per_scenario=args.seeds_per_scenario)
+    print(report)
+    if args.out:
+        with open(args.out, "w", encoding="utf-8") as f:
+            f.write(report + "\n")
+        print(f"\nAlso wrote this report to {args.out}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="nizhal-scan", description=f"{APP_NAME} passive BLE tracker scanner (local-only, defensive).")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -234,6 +248,12 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("demo", help="Seed synthetic demo data (no hardware required)")
     add_common(p)
     p.set_defaults(func=cmd_demo)
+
+    p = sub.add_parser("evaluate", help="Run the synthetic-data evaluation harness (no hardware required)")
+    p.add_argument("--sensitivity", choices=["conservative", "balanced", "sensitive"], default=DEFAULT_SENSITIVITY)
+    p.add_argument("--seeds-per-scenario", type=int, default=30)
+    p.add_argument("--out", default=None, help="also write the report to this file")
+    p.set_defaults(func=cmd_evaluate)
 
     return parser
 
