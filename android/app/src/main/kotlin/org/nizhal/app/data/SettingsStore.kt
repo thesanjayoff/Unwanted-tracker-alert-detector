@@ -45,6 +45,10 @@ class SettingsStore(context: Context) {
         get() = prefs.getBoolean(KEY_ONBOARDING_COMPLETE, false)
         set(value) = prefs.edit { putBoolean(KEY_ONBOARDING_COMPLETE, value) }
 
+    var appLockEnabled: Boolean
+        get() = prefs.getBoolean(KEY_APP_LOCK, false)
+        set(value) = prefs.edit { putBoolean(KEY_APP_LOCK, value) }
+
     companion object {
         private const val KEY_SENSITIVITY = "sensitivity"
         private const val KEY_RETENTION_DAYS = "retention_days"
@@ -53,5 +57,6 @@ class SettingsStore(context: Context) {
         private const val KEY_DEBUG_MODE = "debug_mode"
         private const val KEY_DEBUG_MODE_EXPIRES = "debug_mode_expires"
         private const val KEY_ONBOARDING_COMPLETE = "onboarding_complete"
+        private const val KEY_APP_LOCK = "app_lock_enabled"
     }
 }

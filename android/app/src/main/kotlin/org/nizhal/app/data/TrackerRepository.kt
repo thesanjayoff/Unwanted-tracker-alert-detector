@@ -127,6 +127,9 @@ class TrackerRepository(
     fun observeZones(): Flow<List<ZoneEntity>> = db.zoneDao().observeAll()
 
     fun observeAlerts(): Flow<List<AlertEntity>> = db.alertDao().observeAll()
+    fun observeRecentSightingsWithLocation(): Flow<List<SightingEntity>> = db.sightingDao().observeRecentWithLocation()
+    suspend fun alertsFor(identityKey: String) = db.alertDao().forIdentity(identityKey)
+    suspend fun getAlert(id: Long): AlertEntity? = db.alertDao().getById(id)
     fun observeIdentities(): Flow<List<IdentityEntity>> = db.identityDao().observeAll()
     suspend fun identity(key: String): IdentityEntity? = db.identityDao().get(key)
     suspend fun sightingsFor(key: String): List<SightingEntity> = db.sightingDao().forIdentity(key)

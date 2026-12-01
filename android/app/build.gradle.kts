@@ -59,6 +59,7 @@ android {
 
     kotlinOptions {
         jvmTarget = "17"
+        freeCompilerArgs += listOf("-opt-in=androidx.compose.material3.ExperimentalMaterial3Api")
     }
 
     composeOptions {
@@ -92,6 +93,8 @@ dependencies {
     implementation(libs.sqlcipher.android)
     implementation(libs.androidx.security.crypto)
     implementation(libs.work.runtime.ktx)
+    implementation(libs.androidx.biometric)
+    implementation(libs.androidx.fragment.ktx)
 
     testImplementation(libs.junit4)
     androidTestImplementation(libs.androidx.test.junit)

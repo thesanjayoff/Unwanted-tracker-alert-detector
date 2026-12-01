@@ -37,7 +37,15 @@
     <!-- Manual sweep mode haptic/audio cues. -->
     <uses-permission android:name="android.permission.VIBRATE" />
 
+    <!-- Evidence capture: a photo taken in place of a suspected tracker. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- Optional app-lock using the device's existing biometric/PIN setup
+         (no biometric data is ever read or stored by this app itself). -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+
     <uses-feature android:name="android.hardware.bluetooth_le" android:required="true" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
 
     <application
         android:name=".NizhalApplication"
@@ -49,25 +57,39 @@
         android:theme="@style/Theme.Nizhal"
         android:supportsRtl="true">
 
+        <!--
+          MainActivity itself is never the launcher entry point and is
+          never disabled: discreet mode toggles between the two
+          activity-aliases below instead, so it can never accidentally
+          disable the app's actual functioning activity (see
+          ui/DiscreetModeManager.kt).
+        -->
         <activity
             android:name=".ui.MainActivity"
-            android:exported="true"
+            android:exported="false"
             android:label="@string/app_name"
             android:theme="@style/Theme.Nizhal"
-            android:launchMode="singleTop">
+            android:launchMode="singleTop" />
+
+        <activity-alias
+            android:name=".ui.DefaultLauncherAlias"
+            android:targetActivity=".ui.MainActivity"
+            android:exported="true"
+            android:enabled="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
+        </activity-alias>
 
         <!--
           Discreet mode: a second launcher entry point for the SAME
-          activity, with a neutral name/icon, that can be toggled on
-          (and the default one off) at runtime via PackageManager
-          component-enabled-state. Both point at MainActivity; only the
-          launcher-visible identity differs. See ui/DiscreetModeManager.kt.
-          Disabled by default so it never appears unless the user opts in.
+          activity, with a neutral name/icon, toggled on (with the
+          default alias above toggled off) at runtime via PackageManager
+          component-enabled-state. Disabled by default so it never
+          appears unless the user opts in.
         -->
         <activity-alias
             android:name=".ui.DiscreetLauncherAlias"
@@ -94,6 +116,20 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
+
+        <!-- Lets the user share an exported evidence PDF from app-private
+             storage via the normal Android share sheet: the export
+             button is the deliberate upload action the product rules
+             require; nothing leaves the device before the user taps it. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_provider_paths" />
+        </provider>
 
     </application>
 </manifest>

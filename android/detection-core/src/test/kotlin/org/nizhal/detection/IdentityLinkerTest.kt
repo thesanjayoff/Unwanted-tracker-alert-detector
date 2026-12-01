@@ -91,7 +91,7 @@ class IdentityLinkerTest {
         val linker = IdentityLinker()
         linker.ingest(appleAdv("fp-1"), 0.0, Location(1.0, 1.0))
         linker.reset()
-        val (k1, c1) = linker.ingest(appleAdv("fp-1"), 1000.0, Location(1.0, 1.0))
+        val (_, c1) = linker.ingest(appleAdv("fp-1"), 1000.0, Location(1.0, 1.0))
         assertEquals("confirmed", c1) // treated as brand new, not a stale reactivation
         assertTrue(linker.linkEvents.isEmpty())
     }

@@ -63,6 +63,9 @@ interface SightingDao {
 
     @Query("SELECT COUNT(*) FROM sightings WHERE identityKey = :key")
     suspend fun countForIdentity(key: String): Int
+
+    @Query("SELECT * FROM sightings WHERE lat IS NOT NULL AND lon IS NOT NULL ORDER BY timestamp DESC LIMIT :limit")
+    fun observeRecentWithLocation(limit: Int = 200): Flow<List<SightingEntity>>
 }
 
 @Dao
@@ -99,6 +102,9 @@ interface AlertDao {
 
     @Query("SELECT * FROM alerts WHERE identityKey = :key ORDER BY createdAt DESC")
     suspend fun forIdentity(key: String): List<AlertEntity>
+
+    @Query("SELECT * FROM alerts WHERE id = :id")
+    suspend fun getById(id: Long): AlertEntity?
 
     @Update
     suspend fun update(alert: AlertEntity)

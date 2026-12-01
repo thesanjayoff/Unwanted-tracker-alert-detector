@@ -17,6 +17,11 @@ class NizhalApplication : Application() {
     lateinit var repository: TrackerRepository
     private lateinit var linker: IdentityLinker
 
+    /** The single shared rotation-linking state, reused by manual sweep
+     * mode so a device heard there links up with what the background
+     * service has already seen, instead of each keeping its own. */
+    fun linkerForManualSweep(): IdentityLinker = linker
+
     override fun onCreate() {
         super.onCreate()
         settings = SettingsStore(this)
