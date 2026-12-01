@@ -38,6 +38,14 @@ LinkConfidence = str  # "confirmed" | "heuristic"
 DEFAULT_ACTIVE_TIMEOUT_S = 120.0
 DEFAULT_ROTATION_LINK_WINDOW_S = 20 * 60.0
 DEFAULT_ROTATION_LINK_DISTANCE_M = 50.0
+# How long we'll still recognize the SAME (unrotated) fingerprint
+# reappearing as a confirmed continuation of one identity, even with no
+# distance limit -- this covers sparse/irregular scanning (Doze mode,
+# OS scan throttling, walking out of range and back), not key rotation.
+# Apple's own rotation interval is reported as anywhere from ~15 minutes
+# to ~24 hours depending on source (see ble/parsers/apple_findmy.py), so
+# 24h is a deliberately generous upper bound.
+DEFAULT_EXACT_REACTIVATION_WINDOW_S = 24 * 60 * 60.0
 
 
 @dataclass
@@ -66,6 +74,7 @@ class IdentityLinker:
         active_timeout_s: float = DEFAULT_ACTIVE_TIMEOUT_S,
         rotation_link_window_s: float = DEFAULT_ROTATION_LINK_WINDOW_S,
         rotation_link_distance_m: float = DEFAULT_ROTATION_LINK_DISTANCE_M,
+        exact_reactivation_window_s: float = DEFAULT_EXACT_REACTIVATION_WINDOW_S,
         max_identities: int = MAX_TRACKED_IDENTIFIERS,
         max_new_per_minute: int = MAX_NEW_IDENTIFIERS_PER_MINUTE,
     ) -> None:
@@ -76,6 +85,7 @@ class IdentityLinker:
         self._active_timeout_s = active_timeout_s
         self._window_s = rotation_link_window_s
         self._distance_m = rotation_link_distance_m
+        self._exact_window_s = exact_reactivation_window_s
         self._max_identities = max_identities
         self._max_new_per_minute = max_new_per_minute
 
@@ -92,7 +102,8 @@ class IdentityLinker:
             self._dangling.append(self._by_fingerprint.pop(fp))
 
     def _evict_if_needed(self, now: float) -> None:
-        self._dangling = [s for s in self._dangling if now - s.last_seen_ts <= self._window_s]
+        retention = max(self._window_s, self._exact_window_s)
+        self._dangling = [s for s in self._dangling if now - s.last_seen_ts <= retention]
         total = len(self._by_fingerprint) + len(self._dangling)
         if total <= self._max_identities:
             return
@@ -139,6 +150,20 @@ class IdentityLinker:
             existing.last_seen_ts = now
             existing.last_location = location
             return existing.identity_key, existing.confidence
+
+        # The exact same (unrotated) identifier reappearing after a gap --
+        # e.g. sparse/irregular scanning, not an actual key rotation -- is
+        # not a guess at all: it's the same cryptographic identifier, so
+        # reactivate it as CONFIRMED regardless of how far it moved.
+        for state in self._dangling:
+            if now - state.last_seen_ts > self._exact_window_s:
+                continue
+            if state.family == parsed.family and state.last_fingerprint == parsed.fingerprint:
+                self._dangling.remove(state)
+                state.last_seen_ts = now
+                state.last_location = location
+                self._by_fingerprint[parsed.fingerprint] = state
+                return state.identity_key, state.confidence
 
         for state in self._dangling:
             if state.family != parsed.family:

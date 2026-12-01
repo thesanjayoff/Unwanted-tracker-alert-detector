@@ -284,7 +284,7 @@ def assess(
         if time_span >= thresholds.min_time_span_s and len(non_transit) >= thresholds.warning_sightings:
             explanation.append(
                 f"Seen only at your home, across {len(non_transit)} sightings over "
-                f"{time_span / 3600:.1f} hours — this looks like a stationary accessory at "
+                f"{time_span / 3600:.1f} hours -- this looks like a stationary accessory at "
                 "home rather than something following you. It could still be worth checking "
                 "what it is."
             )
@@ -327,7 +327,7 @@ def assess(
         ):
             explanation.append(
                 f"Seen at {distinct_places} different places over {time_span / 3600:.1f} hours, "
-                "but never while you were recorded as moving — lower confidence than a "
+                "but never while you were recorded as moving -- lower confidence than a "
                 "confirmed following pattern."
             )
             return FollowAssessment(
@@ -380,7 +380,7 @@ def assess(
     else:
         explanation.append("Signal strength has varied, which is less typical of something carried with you.")
     if had_gaps:
-        explanation.append("It disappeared and reappeared at least once — possibly shielded or power-cycled.")
+        explanation.append("It disappeared and reappeared at least once -- possibly shielded or power-cycled.")
     if likely_vehicle_attached:
         explanation.append("Most sightings happened while in a vehicle, consistent with it being attached to a car or bike rather than on your person.")
     transit_dropped = len(ordered) - len(non_transit)
