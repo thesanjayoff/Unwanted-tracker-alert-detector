@@ -1,0 +1,27 @@
+[project]
+name = "nizhal-scanner"
+version = "0.1.0"
+description = "Passive BLE unwanted-tracker scanner and follow-detector (local-only, defensive)."
+requires-python = ">=3.10"
+dependencies = [
+    "bleak>=0.22",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "hypothesis>=6.100",
+]
+
+[project.scripts]
+nizhal-scan = "nizhal_scanner.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["nizhal_scanner*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

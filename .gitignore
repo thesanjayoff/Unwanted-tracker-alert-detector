@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+.hypothesis/
+
+# Android / Gradle
+android/.gradle/
+android/build/
+android/*/build/
+android/local.properties
+android/.idea/
+android/*.iml
+android/captures/
+android/.cxx/
+*.jks
+*.keystore
+
+# Runtime data this app must never commit
+*.db
+*.db-journal
+evidence_exports/
+
+# OS
+.DS_Store
+Thumbs.db
