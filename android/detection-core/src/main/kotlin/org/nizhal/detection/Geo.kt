@@ -22,12 +22,24 @@ data class Location(
 )
 
 fun haversineM(a: Location, b: Location): Double {
+    // Hostile/degenerate-input defense: a corrupted GPS fix can hand us a
+    // NaN or +/-Infinity coordinate (caught by fuzz testing, see
+    // FuzzAssessTest.kt; the Python port has the same guard, found the
+    // same way). Treat it as "arbitrarily far away" instead of letting a
+    // non-finite result poison every downstream distance comparison --
+    // a safe, conservative answer for both place clustering (never
+    // merges with it) and zone containment (never treated as inside a
+    // zone).
+    if (!(a.lat.isFinite() && a.lon.isFinite() && b.lat.isFinite() && b.lon.isFinite())) {
+        return Double.POSITIVE_INFINITY
+    }
+
     val lat1 = Math.toRadians(a.lat)
     val lat2 = Math.toRadians(b.lat)
     val dLat = lat2 - lat1
     val dLon = Math.toRadians(b.lon - a.lon)
     val h = sin(dLat / 2).let { it * it } + cos(lat1) * cos(lat2) * sin(dLon / 2).let { it * it }
-    return 2 * EARTH_RADIUS_M * asin(min(1.0, sqrt(h)))
+    return 2 * EARTH_RADIUS_M * asin(min(1.0, sqrt(maxOf(0.0, h))))
 }
 
 /** A user-marked place (home/work) the detector should discount. */
