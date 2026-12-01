@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A simple shield: a calm, protective mark (not a radar/target symbol,
+     to avoid looking alarming) for the default, non-discreet icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#F4F6FB"
+        android:pathData="M54,24 L78,34 V56 C78,72 68,82 54,88 C40,82 30,72 30,56 V34 Z" />
+    <path
+        android:fillColor="#4D7CFE"
+        android:pathData="M54,34 L70,41 V56 C70,67 63,75 54,79 C45,75 38,67 38,56 V41 Z" />
+</vector>

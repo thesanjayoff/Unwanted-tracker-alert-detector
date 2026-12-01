@@ -191,6 +191,14 @@ class IdentityLinker(
         evictIfNeeded(now)
     }
 
+    /** Drops all in-memory linking state. Used by "clear everything now". */
+    fun reset() {
+        byFingerprint.clear()
+        dangling.clear()
+        newIdTimestamps.clear()
+        linkEvents.clear()
+    }
+
     companion object {
         const val DEFAULT_ACTIVE_TIMEOUT_S = 120.0
         const val DEFAULT_ROTATION_LINK_WINDOW_S = 20 * 60.0
