@@ -13,7 +13,7 @@ It has three parts:
 |---|---|---|
 | Android app (the real product) | `android/` | Builds and runs; see below |
 | Python CLI scanner (prototyping/testing tool, cross-platform via [bleak](https://github.com/hbldh/bleak)) | `scanner/` | Complete, 49 passing tests |
-| Stationary sweeper (ESP32/Raspberry Pi, optional hardware) | `sweeper/` | **Not built in this pass** — see Limitations |
+| Stationary sweeper (ESP32/Raspberry Pi, optional hardware) | `sweeper/` | Firmware + companion script written; **untested on real hardware** — see `sweeper/README.md` |
 
 If you only read one section, read **Safety first**, below.
 
@@ -201,10 +201,12 @@ pytest                      # 49 tests
 nizhal-scan --help
 ```
 
-Useful subcommands (see `cli.py`): `nizhal-scan live` (real BLE scan via
-bleak), `nizhal-scan record` (save raw advertisements to replay later),
-`nizhal-scan replay <file>`, `nizhal-scan demo` (run the synthetic
-scenarios through the real detection engine with no hardware).
+Useful subcommands (see `cli.py`): `nizhal-scan scan` (real BLE scan via
+bleak, with follow-detection), `nizhal-scan record --out <file>` (save
+raw advertisements to replay later), `nizhal-scan replay --input <file>`,
+`nizhal-scan demo` (seed the synthetic scenarios through the real
+detection engine with no hardware), plus `assess`, `register-owner`,
+`register-known`, `zone-set`/`zone-list`, `purge`, and `wipe`.
 
 ### Android app (Windows + Android Studio, or command line)
 
@@ -283,8 +285,13 @@ here:
 - **Localization**: see `android/app/src/main/res/values-ta/strings.xml`
   for the Tamil translation; Hindi was an explicit stretch goal and was
   not attempted.
-- **Stationary sweeper (ESP32/Raspberry Pi)** and the **reverse-engineering
-  tool** stretch goal were not built in this pass.
+- **Stationary sweeper (ESP32/Raspberry Pi)**: firmware and a companion
+  script exist (`sweeper/`), reusing the same tested detection engine,
+  but neither has been run against real ESP32 or Raspberry Pi hardware
+  — see `sweeper/README.md` for exactly what is and isn't verified
+  there.
+- The **reverse-engineering tool** stretch goal was not built in this
+  pass.
 - **Robustness against OS background restrictions** across different
   phone brands (the spec asks for 3+) and a real device reboot were not
   tested, for the same hardware-availability reason; `BootRestartReceiver`
