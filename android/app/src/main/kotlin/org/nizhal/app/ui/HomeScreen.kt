@@ -31,8 +31,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import org.nizhal.app.NizhalApplication
+import org.nizhal.app.R
 import org.nizhal.app.data.db.AlertEntity
 import org.nizhal.app.data.db.SightingEntity
 import org.nizhal.app.permissions.PermissionsHelper
@@ -57,8 +59,8 @@ fun HomeScreen(
             TopAppBar(
                 title = { Text(org.nizhal.app.BuildConfig.APP_NAME) },
                 actions = {
-                    IconButton(onClick = onOpenOwnerAndZones) { Text("My trackers") }
-                    IconButton(onClick = onOpenSettings) { Text("Settings") }
+                    IconButton(onClick = onOpenOwnerAndZones) { Text(stringResource(R.string.home_my_trackers)) }
+                    IconButton(onClick = onOpenSettings) { Text(stringResource(R.string.home_settings)) }
                 },
             )
         },
@@ -78,24 +80,24 @@ fun HomeScreen(
                     scanning = !scanning
                 },
             ) {
-                Text(if (scanning) "Stop scanning" else "Start scanning")
+                Text(if (scanning) stringResource(R.string.home_stop_scanning) else stringResource(R.string.home_start_scanning))
             }
 
             Text(
-                "Nizhal can miss some trackers and can occasionally raise a false alarm, especially on shared transit. Treat alerts as something worth checking, not proof.",
+                stringResource(R.string.home_false_alarm_note, org.nizhal.app.BuildConfig.APP_NAME),
                 style = MaterialTheme.typography.bodySmall,
             )
 
-            Button(modifier = Modifier.fillMaxWidth(), onClick = onOpenSafetyGuide) { Text("Safety guide & help resources") }
+            Button(modifier = Modifier.fillMaxWidth(), onClick = onOpenSafetyGuide) { Text(stringResource(R.string.home_safety_guide_button)) }
 
             Divider()
-            Text("Recent sighting locations", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.home_recent_sightings_title), style = MaterialTheme.typography.titleMedium)
             SightingMap(recentSightings)
 
             Divider()
-            Text("Alert history", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.home_alert_history_title), style = MaterialTheme.typography.titleMedium)
             if (alerts.isEmpty()) {
-                Text("No alerts yet.", style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.home_no_alerts), style = MaterialTheme.typography.bodyMedium)
             } else {
                 LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(alerts) { alert -> AlertRow(alert, onClick = { onOpenAlert(alert.id) }) }
@@ -109,16 +111,27 @@ fun HomeScreen(
 private fun StatusCard(scanning: Boolean, canScan: Boolean) {
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text(if (scanning) "Scanning for trackers" else "Not scanning", style = MaterialTheme.typography.titleMedium)
+            Text(if (scanning) stringResource(R.string.home_status_scanning) else stringResource(R.string.home_status_not_scanning), style = MaterialTheme.typography.titleMedium)
             if (!canScan) {
                 Text(
-                    "Bluetooth permission or Bluetooth itself isn't available right now -- open Settings for help.",
+                    stringResource(R.string.home_bluetooth_unavailable),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error,
                 )
             }
         }
     }
+}
+
+/** Localized label for the alert list -- the data-layer
+ * [AlertLevel.displayName] stays English on purpose, since it also feeds
+ * the PDF evidence export (see DisplayNames.kt doc). */
+@Composable
+private fun AlertLevel.localizedLabel(): String = when (this) {
+    AlertLevel.NONE -> stringResource(R.string.alert_level_none)
+    AlertLevel.NOTE -> stringResource(R.string.alert_level_note)
+    AlertLevel.WARNING -> stringResource(R.string.alert_level_warning)
+    AlertLevel.URGENT -> stringResource(R.string.alert_level_urgent)
 }
 
 @Composable
@@ -128,7 +141,7 @@ private fun AlertRow(alert: AlertEntity, onClick: () -> Unit) {
         Row(modifier = Modifier.padding(12.dp), horizontalArrangement = Arrangement.SpaceBetween) {
             Column {
                 Text(identityShortLabel(alert.identityKey), style = MaterialTheme.typography.bodyLarge)
-                Text(level.displayName(), style = MaterialTheme.typography.bodySmall)
+                Text(level.localizedLabel(), style = MaterialTheme.typography.bodySmall)
             }
         }
     }
@@ -148,7 +161,7 @@ private fun SightingMap(sightings: List<SightingEntity>) {
     Card(modifier = Modifier.fillMaxWidth().height(180.dp)) {
         if (points.isEmpty()) {
             Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center) {
-                Text("No location-tagged sightings yet.", modifier = Modifier.padding(16.dp))
+                Text(stringResource(R.string.home_no_location_sightings), modifier = Modifier.padding(16.dp))
             }
         } else {
             Canvas(modifier = Modifier.fillMaxSize().padding(12.dp).background(Color(0xFFEFF2FF), RoundedCornerShape(8.dp))) {

@@ -15,8 +15,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.fragment.app.FragmentActivity
+import org.nizhal.app.BuildConfig
 import org.nizhal.app.NizhalApplication
+import org.nizhal.app.R
 import org.nizhal.app.ui.theme.NizhalTheme
 
 /**
@@ -51,14 +54,14 @@ class MainActivity : FragmentActivity() {
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text("Nizhal is locked")
+            Text(stringResource(R.string.app_locked, BuildConfig.APP_NAME))
             Button(onClick = {
                 if (AppLock.isAvailable(this@MainActivity)) {
                     AppLock.authenticate(this@MainActivity) { success -> if (success) onUnlock() }
                 } else {
                     onUnlock() // no screen lock set up on this device -- nothing to gate on
                 }
-            }) { Text("Unlock") }
+            }) { Text(stringResource(R.string.unlock_button)) }
         }
     }
 }

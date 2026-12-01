@@ -33,15 +33,28 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.nizhal.app.NizhalApplication
+import org.nizhal.app.R
 import org.nizhal.app.data.ManualSweepController
 import org.nizhal.app.data.rssiToProximityFraction
 import org.nizhal.app.data.smoothedRssiToProximityLabel
 import org.nizhal.app.permissions.PermissionsHelper
 import org.nizhal.bleparsers.TrackerFamily
+
+/** Maps the plain-English label [ManualSweepController]/data layer
+ * returns (that module lives outside ui/, out of this localization
+ * pass's scope) to a localized string for display here. */
+@Composable
+private fun localizedProximityLabel(rawLabel: String): String = when (rawLabel) {
+    "Warmer" -> stringResource(R.string.sweep_label_warmer)
+    "Colder" -> stringResource(R.string.sweep_label_colder)
+    "Steady" -> stringResource(R.string.sweep_label_steady)
+    else -> stringResource(R.string.sweep_label_searching)
+}
 
 private const val SWEEP_DURATION_S = 120
 
@@ -77,7 +90,7 @@ fun ManualSweepScreen(targetIdentityKey: String?, familyId: String?, onBack: () 
     }
 
     val proximity by controller.targetProximity.collectAsState()
-    val label = smoothedRssiToProximityLabel(proximity?.smoothedRssi ?: -90.0, previousRssi)
+    val label = localizedProximityLabel(smoothedRssiToProximityLabel(proximity?.smoothedRssi ?: -90.0, previousRssi))
     LaunchedEffect(proximity) {
         proximity?.let {
             vibrateForProximity(context, it.smoothedRssi)
@@ -88,8 +101,8 @@ fun ManualSweepScreen(targetIdentityKey: String?, familyId: String?, onBack: () 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Guided sweep") },
-                navigationIcon = { IconButton(onClick = onBack) { Text("<") } },
+                title = { Text(stringResource(R.string.sweep_title)) },
+                navigationIcon = { IconButton(onClick = onBack) { Text(stringResource(R.string.sweep_back)) } },
             )
         },
     ) { padding ->
@@ -97,7 +110,7 @@ fun ManualSweepScreen(targetIdentityKey: String?, familyId: String?, onBack: () 
             modifier = Modifier.padding(padding).padding(16.dp).verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Text("Time remaining: ${secondsLeft}s", style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(R.string.sweep_time_remaining, secondsLeft), style = MaterialTheme.typography.bodyMedium)
             LinearProgressIndicator(progress = { secondsLeft / SWEEP_DURATION_S.toFloat() }, modifier = Modifier.fillMaxWidth())
 
             Card(modifier = Modifier.fillMaxWidth()) {
@@ -106,7 +119,7 @@ fun ManualSweepScreen(targetIdentityKey: String?, familyId: String?, onBack: () 
                     val fraction = rssiToProximityFraction(proximity?.smoothedRssi ?: -95.0)
                     LinearProgressIndicator(progress = { fraction }, modifier = Modifier.fillMaxWidth())
                     Text(
-                        "Move slowly. The signal is noisy -- walk toward where it gets consistently stronger, not just one reading.",
+                        stringResource(R.string.sweep_move_slowly),
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }
@@ -114,23 +127,27 @@ fun ManualSweepScreen(targetIdentityKey: String?, familyId: String?, onBack: () 
 
             val family = TrackerFamily.entries.find { it.id == familyId }
             if (targetIdentityKey != null && family != null) {
+                val succeededMsg = stringResource(R.string.sweep_play_sound_succeeded)
+                val notSupportedMsg = stringResource(R.string.sweep_play_sound_not_supported)
+                val notInRangeMsg = stringResource(R.string.sweep_play_sound_not_in_range)
+                val failedMsg = stringResource(R.string.sweep_play_sound_failed)
                 Button(onClick = {
                     scope.launch {
                         playSoundResult = when (controller.playSound(family, targetIdentityKey)) {
-                            ManualSweepController.PlaySoundResult.SUCCEEDED -> "Sound requested -- listen for it nearby."
-                            ManualSweepController.PlaySoundResult.NOT_SUPPORTED_FOR_FAMILY -> "No publicly documented non-owner sound method for this tracker type. Try the manufacturer's own detector app."
-                            ManualSweepController.PlaySoundResult.DEVICE_NOT_IN_RANGE -> "Haven't heard this tracker recently enough to connect to it -- keep searching."
-                            ManualSweepController.PlaySoundResult.FAILED -> "Couldn't make it play a sound. This is best-effort and may not work on every accessory."
+                            ManualSweepController.PlaySoundResult.SUCCEEDED -> succeededMsg
+                            ManualSweepController.PlaySoundResult.NOT_SUPPORTED_FOR_FAMILY -> notSupportedMsg
+                            ManualSweepController.PlaySoundResult.DEVICE_NOT_IN_RANGE -> notInRangeMsg
+                            ManualSweepController.PlaySoundResult.FAILED -> failedMsg
                         }
                     }
-                }) { Text("Try to play a sound") }
+                }) { Text(stringResource(R.string.sweep_try_play_sound)) }
                 playSoundResult?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
             }
 
             Divider()
-            Text("Search tips", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.sweep_search_tips_title), style = MaterialTheme.typography.titleMedium)
             Text(
-                "Check pockets, bags, and jacket linings. If you were recently in a vehicle, check under seats, in seat pockets, the trunk/boot, wheel wells, and the bumper/license plate area, inside and under the vehicle.",
+                stringResource(R.string.sweep_search_tips_body),
                 style = MaterialTheme.typography.bodyMedium,
             )
         }

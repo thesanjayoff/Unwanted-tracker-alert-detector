@@ -21,36 +21,44 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import org.nizhal.app.BuildConfig
 import org.nizhal.app.NizhalApplication
+import org.nizhal.app.R
 import org.nizhal.app.ui.theme.NizhalTheme
 
 private data class OnboardingStep(val title: String, val body: String)
 
-private val STEPS = listOf(
-    OnboardingStep(
-        "What Nizhal does",
-        "Nizhal passively listens for Bluetooth location trackers (like AirTags, SmartTags, and similar accessories) and watches for one that keeps appearing everywhere you go. It never actively tracks or identifies other people -- it only reads what nearby accessories already broadcast.",
-    ),
-    OnboardingStep(
-        "What it needs, and why",
-        "Bluetooth access is needed to hear tracker advertisements. Location access is needed so Nizhal can tell whether a tracker followed you between different PLACES, not just that it was nearby once. Notifications are needed to alert you. None of this data ever leaves your device.",
-    ),
-    OnboardingStep(
-        "Its limits -- please read this",
-        "Nizhal can miss trackers (false negatives), especially ones using families it can't yet recognize, and it can occasionally flag something harmless as suspicious (false positives), especially on long bus or train rides. Treat every alert as something worth looking into, not as proof. You can adjust sensitivity in Settings at any time.",
-    ),
-    OnboardingStep(
-        "If you are in danger",
-        "If you believe you are being stalked or are in immediate danger, your safety comes first. Please see the Safety Guide in this app, and consider contacting the police (112) or a support helpline before doing anything else -- including before disabling or removing any tracker you find.",
-    ),
-)
+@Composable
+private fun onboardingSteps(): List<OnboardingStep> {
+    val appName = BuildConfig.APP_NAME
+    return listOf(
+        OnboardingStep(
+            stringResource(R.string.onboarding_step1_title, appName),
+            stringResource(R.string.onboarding_step1_body, appName),
+        ),
+        OnboardingStep(
+            stringResource(R.string.onboarding_step2_title),
+            stringResource(R.string.onboarding_step2_body, appName),
+        ),
+        OnboardingStep(
+            stringResource(R.string.onboarding_step3_title),
+            stringResource(R.string.onboarding_step3_body, appName),
+        ),
+        OnboardingStep(
+            stringResource(R.string.onboarding_step4_title),
+            stringResource(R.string.onboarding_step4_body),
+        ),
+    )
+}
 
 @Composable
 fun OnboardingScreen(onDone: () -> Unit) {
     val context = LocalContext.current
     val app = context.applicationContext as NizhalApplication
     var step by remember { mutableStateOf(0) }
+    val steps = onboardingSteps()
 
     // Background location must be requested separately after foreground
     // location is already granted -- Android refuses a combined request.
@@ -66,26 +74,26 @@ fun OnboardingScreen(onDone: () -> Unit) {
             modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            val current = STEPS[step]
+            val current = steps[step]
             Text(current.title, style = MaterialTheme.typography.headlineSmall)
             Text(current.body, style = MaterialTheme.typography.bodyLarge)
 
             Button(
                 modifier = Modifier.fillMaxWidth(),
                 onClick = {
-                    if (step < STEPS.lastIndex) {
+                    if (step < steps.lastIndex) {
                         step += 1
                     } else {
                         permissionLauncher.launch(requiredRuntimePermissions())
                     }
                 },
             ) {
-                Text(if (step < STEPS.lastIndex) "Next" else "Continue and choose permissions")
+                Text(if (step < steps.lastIndex) stringResource(R.string.onboarding_next) else stringResource(R.string.onboarding_continue_permissions))
             }
 
-            if (step == STEPS.lastIndex) {
+            if (step == steps.lastIndex) {
                 Text(
-                    "You can decline any permission and still use Nizhal in a reduced mode -- see Settings for what changes.",
+                    stringResource(R.string.onboarding_decline_note, BuildConfig.APP_NAME),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }

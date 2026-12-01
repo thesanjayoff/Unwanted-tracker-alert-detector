@@ -25,9 +25,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import org.nizhal.app.NizhalApplication
+import org.nizhal.app.R
 import org.nizhal.app.data.db.AlertEntity
 import org.nizhal.app.data.decodeJsonArrayAsStringList
 
@@ -49,14 +51,14 @@ fun AlertDetailScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Alert details") },
-                navigationIcon = { IconButton(onClick = onBack) { Text("<") } },
+                title = { Text(stringResource(R.string.alert_detail_title)) },
+                navigationIcon = { IconButton(onClick = onBack) { Text(stringResource(R.string.alert_detail_back)) } },
             )
         },
     ) { padding ->
         val current = alert
         if (current == null) {
-            Text("Loading...", modifier = Modifier.padding(padding).padding(16.dp))
+            Text(stringResource(R.string.alert_detail_loading), modifier = Modifier.padding(padding).padding(16.dp))
             return@Scaffold
         }
         val family = current.identityKey.substringBefore(":")
@@ -67,31 +69,31 @@ fun AlertDetailScreen(
         ) {
             Text(identityShortLabel(current.identityKey), style = MaterialTheme.typography.headlineSmall)
             Text(
-                "Confidence: ${(current.confidence * 100).toInt()}% -- this is a judgement, not certainty.",
+                stringResource(R.string.alert_detail_confidence, (current.confidence * 100).toInt()),
                 style = MaterialTheme.typography.bodyMedium,
             )
 
             Divider()
-            Text("Why this alert", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.alert_detail_why_title), style = MaterialTheme.typography.titleMedium)
             for (line in decodeJsonArrayAsStringList(current.explanationJson)) {
-                Text("• $line", style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.alert_detail_explanation_bullet, line), style = MaterialTheme.typography.bodyMedium)
             }
 
             Divider()
             Button(modifier = Modifier.fillMaxWidth(), onClick = { onStartSweep(current.identityKey, family) }) {
-                Text("Find it: guided sweep")
+                Text(stringResource(R.string.alert_detail_start_sweep))
             }
             OutlinedButton(modifier = Modifier.fillMaxWidth(), onClick = { onOpenSafetyGuide(family) }) {
-                Text("Safety guide for this tracker type")
+                Text(stringResource(R.string.alert_detail_safety_guide))
             }
             OutlinedButton(modifier = Modifier.fillMaxWidth(), onClick = { onOpenEvidence(current.identityKey) }) {
-                Text("Evidence & export")
+                Text(stringResource(R.string.alert_detail_evidence_export))
             }
 
             Divider()
-            Text("Is this tracker actually yours or someone you know?", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.alert_detail_is_yours_title), style = MaterialTheme.typography.titleMedium)
             Row2Buttons(
-                leftLabel = "It's mine",
+                leftLabel = stringResource(R.string.alert_detail_its_mine),
                 onLeft = {
                     scope.launch {
                         app.repository.registerOwner(current.identityKey, "My accessory")
@@ -99,7 +101,7 @@ fun AlertDetailScreen(
                         alert = app.repository.getAlert(alertId)
                     }
                 },
-                rightLabel = "I found it / resolved",
+                rightLabel = stringResource(R.string.alert_detail_found_resolved),
                 onRight = {
                     scope.launch {
                         app.repository.resolveAlert(current.id, "found")
@@ -108,7 +110,7 @@ fun AlertDetailScreen(
                 },
             )
             current.resolution?.let {
-                Text("Marked as: $it", style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.alert_detail_marked_as, it), style = MaterialTheme.typography.bodySmall)
             }
         }
     }

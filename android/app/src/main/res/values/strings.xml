@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Onboarding -->
+    <string name="onboarding_step1_title">What %1$s does</string>
+    <string name="onboarding_step1_body">%1$s passively listens for Bluetooth location trackers (like AirTags, SmartTags, and similar accessories) and watches for one that keeps appearing everywhere you go. It never actively tracks or identifies other people -- it only reads what nearby accessories already broadcast.</string>
+    <string name="onboarding_step2_title">What it needs, and why</string>
+    <string name="onboarding_step2_body">Bluetooth access is needed to hear tracker advertisements. Location access is needed so %1$s can tell whether a tracker followed you between different PLACES, not just that it was nearby once. Notifications are needed to alert you. None of this data ever leaves your device.</string>
+    <string name="onboarding_step3_title">Its limits -- please read this</string>
+    <string name="onboarding_step3_body">%1$s can miss trackers (false negatives), especially ones using families it can\'t yet recognize, and it can occasionally flag something harmless as suspicious (false positives), especially on long bus or train rides. Treat every alert as something worth looking into, not as proof. You can adjust sensitivity in Settings at any time.</string>
+    <string name="onboarding_step4_title">If you are in danger</string>
+    <string name="onboarding_step4_body">If you believe you are being stalked or are in immediate danger, your safety comes first. Please see the Safety Guide in this app, and consider contacting the police (112) or a support helpline before doing anything else -- including before disabling or removing any tracker you find.</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_continue_permissions">Continue and choose permissions</string>
+    <string name="onboarding_decline_note">You can decline any permission and still use %1$s in a reduced mode -- see Settings for what changes.</string>
+
+    <!-- Home -->
+    <string name="home_my_trackers">My trackers</string>
+    <string name="home_settings">Settings</string>
+    <string name="home_start_scanning">Start scanning</string>
+    <string name="home_stop_scanning">Stop scanning</string>
+    <string name="home_false_alarm_note">%1$s can miss some trackers and can occasionally raise a false alarm, especially on shared transit. Treat alerts as something worth checking, not proof.</string>
+    <string name="home_safety_guide_button">Safety guide &amp; help resources</string>
+    <string name="home_recent_sightings_title">Recent sighting locations</string>
+    <string name="home_alert_history_title">Alert history</string>
+    <string name="home_no_alerts">No alerts yet.</string>
+    <string name="home_status_scanning">Scanning for trackers</string>
+    <string name="home_status_not_scanning">Not scanning</string>
+    <string name="home_bluetooth_unavailable">Bluetooth permission or Bluetooth itself isn\'t available right now -- open Settings for help.</string>
+    <string name="home_no_location_sightings">No location-tagged sightings yet.</string>
+
+    <!-- Alert detail -->
+    <string name="alert_detail_title">Alert details</string>
+    <string name="alert_detail_back">&lt;</string>
+    <string name="alert_detail_loading">Loading…</string>
+    <string name="alert_detail_confidence">Confidence: %1$d%% -- this is a judgement, not certainty.</string>
+    <string name="alert_detail_why_title">Why this alert</string>
+    <string name="alert_detail_explanation_bullet">• %1$s</string>
+    <string name="alert_detail_start_sweep">Find it: guided sweep</string>
+    <string name="alert_detail_safety_guide">Safety guide for this tracker type</string>
+    <string name="alert_detail_evidence_export">Evidence &amp; export</string>
+    <string name="alert_detail_is_yours_title">Is this tracker actually yours or someone you know?</string>
+    <string name="alert_detail_its_mine">It\'s mine</string>
+    <string name="alert_detail_found_resolved">I found it / resolved</string>
+    <string name="alert_detail_marked_as">Marked as: %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_back">&lt;</string>
+    <string name="settings_sensitivity_title">Alert sensitivity</string>
+    <string name="settings_sensitivity_body">Sensitive raises alerts sooner but with more false alarms. Conservative waits for stronger evidence.</string>
+    <string name="settings_sensitivity_conservative">Conservative</string>
+    <string name="settings_sensitivity_balanced">Balanced</string>
+    <string name="settings_sensitivity_sensitive">Sensitive</string>
+    <string name="settings_retention_title">Keep sightings for %1$s days</string>
+    <string name="settings_retention_body">Sightings older than this are deleted automatically, unless you\'ve flagged that tracker as evidence.</string>
+    <string name="settings_discreet_title">Discreet mode</string>
+    <string name="settings_discreet_body">Shows a neutral app name/icon and hides alert content on the lock screen. Useful if someone else might see your phone.</string>
+    <string name="settings_app_lock_title">Require unlock to open app</string>
+    <string name="settings_app_lock_body">Uses your device\'s existing screen lock (fingerprint/face/PIN) -- %1$s never reads or stores biometric data itself.</string>
+    <string name="settings_battery_title">Battery optimization</string>
+    <string name="settings_battery_body">Some phone brands aggressively stop background apps. If scanning seems to stop unexpectedly, allow %1$s to run unrestricted in your battery settings.</string>
+    <string name="settings_battery_button">Open battery settings</string>
+    <string name="settings_danger_zone_title">Danger zone</string>
+    <string name="settings_clear_everything">Clear everything now</string>
+    <string name="settings_wipe_confirm_title">Clear everything now?</string>
+    <string name="settings_wipe_confirm_body">This permanently deletes all sightings, alerts, and evidence notes on this device. This cannot be undone.</string>
+    <string name="settings_wipe_confirm_delete">Delete everything</string>
+    <string name="settings_wipe_confirm_cancel">Cancel</string>
+    <string name="settings_demo_data_title">Load demo data</string>
+    <string name="settings_demo_data_body">No hardware needed: fills the alert history and map with a realistic example of a tracker following you, and a separate example of a benign tracker that only ever appears at home -- so you can see how %1$s looks and feels before you ever encounter a real one.</string>
+    <string name="settings_demo_data_button">Load demo data</string>
+    <string name="settings_demo_data_loaded">Demo data loaded.</string>
+
+    <!-- Manual sweep -->
+    <string name="sweep_title">Guided sweep</string>
+    <string name="sweep_back">&lt;</string>
+    <string name="sweep_time_remaining">Time remaining: %1$ds</string>
+    <string name="sweep_move_slowly">Move slowly. The signal is noisy -- walk toward where it gets consistently stronger, not just one reading.</string>
+    <string name="sweep_try_play_sound">Try to play a sound</string>
+    <string name="sweep_play_sound_succeeded">Sound requested -- listen for it nearby.</string>
+    <string name="sweep_play_sound_not_supported">No publicly documented non-owner sound method for this tracker type. Try the manufacturer\'s own detector app.</string>
+    <string name="sweep_play_sound_not_in_range">Haven\'t heard this tracker recently enough to connect to it -- keep searching.</string>
+    <string name="sweep_play_sound_failed">Couldn\'t make it play a sound. This is best-effort and may not work on every accessory.</string>
+    <string name="sweep_search_tips_title">Search tips</string>
+    <string name="sweep_search_tips_body">Check pockets, bags, and jacket linings. If you were recently in a vehicle, check under seats, in seat pockets, the trunk/boot, wheel wells, and the bumper/license plate area, inside and under the vehicle.</string>
+    <string name="sweep_label_searching">Searching…</string>
+    <string name="sweep_label_warmer">Warmer</string>
+    <string name="sweep_label_colder">Colder</string>
+    <string name="sweep_label_steady">Steady</string>
+
+    <!-- Safety guide -->
+    <string name="safety_title">Safety guide</string>
+    <string name="safety_back">&lt;</string>
+    <string name="safety_immediate_danger_title">If you are in immediate danger</string>
+    <string name="safety_immediate_danger_body">Call 112 right now. Your physical safety comes before investigating a tracker, finding proof, or anything else in this app.</string>
+    <string name="safety_call_112">Call 112</string>
+    <string name="safety_before_disabling">Before touching or disabling a suspected tracker: consider documenting it first (photos in place, notes, the Evidence screen\'s export) and contacting support or police. Disabling or removing a tracker may alert whoever placed it that it has been found.</string>
+    <string name="safety_not_for_people">This app cannot identify or help you locate a PERSON -- only accessories broadcasting Bluetooth signals. If you believe a specific person is stalking you, that is a matter for support services and, where safe, law enforcement.</string>
+    <string name="safety_india_resources_title">India help resources</string>
+    <string name="safety_show_disabling_prompt">Guidance on disabling a specific tracker type is available below, but please read everything above first.</string>
+    <string name="safety_show_disabling_button">I\'ve read the above -- show disabling guidance</string>
+    <string name="safety_disabling_title">Disabling guidance</string>
+    <string name="safety_status_official">Verified against an official government source</string>
+    <string name="safety_status_ngo">From the organization\'s own page, not independently cross-checked</string>
+    <string name="safety_status_unverified">Unverified / conflicting sources -- treat as a lead, confirm before relying on it</string>
+    <string name="safety_checked_on">%1$s -- checked %2$s</string>
+    <string name="safety_disabling_apple">Apple accessories (e.g. AirTags) usually have a removable battery compartment -- twist/pry the back open per the manufacturer\'s instructions and remove the battery. This stops it broadcasting and stops it being usable to locate anything further, but it also tells whoever placed it that it has been found (if they check the Find My app).</string>
+    <string name="safety_disabling_google">Most Google Find Hub Network accessories have a removable battery or a dedicated disable button -- check the specific manufacturer\'s documentation for your accessory\'s model, since this varies by brand.</string>
+    <string name="safety_disabling_samsung">Samsung SmartTags typically have a removable coin-cell battery compartment on the back. Removing the battery stops it broadcasting.</string>
+    <string name="safety_disabling_tile">Tile trackers typically have a removable battery compartment. Note Tile detection in this app is experimental and less certain than other families.</string>
+    <string name="safety_disabling_generic">This accessory was recognized only by a generic, cross-manufacturer signal, so this app doesn\'t know its specific disable procedure. Look for a battery compartment, or check if you can identify the manufacturer from the physical accessory and consult their documentation.</string>
+
+    <!-- Owner & zones -->
+    <string name="owner_zones_title">My trackers &amp; zones</string>
+    <string name="owner_zones_back">&lt;</string>
+    <string name="owner_zones_known_title">Known &amp; owned accessories</string>
+    <string name="owner_zones_known_body">Mark an accessory you own, or a friend/family member\'s accessory you expect to be near regularly, so it\'s excluded from alerts.</string>
+    <string name="owner_zones_marked_yours">Marked as yours</string>
+    <string name="owner_zones_marked_known">Marked as known: %1$s</string>
+    <string name="owner_zones_not_reviewed">Not yet reviewed</string>
+    <string name="owner_zones_mine_button">Mine</string>
+    <string name="owner_zones_known_button">Known</string>
+    <string name="owner_zones_zones_title">Home &amp; work zones</string>
+    <string name="owner_zones_zones_body">A tracker seen only inside these zones is treated as stationary, not as following you.</string>
+    <string name="owner_zones_zone_summary">%1$s: %2$.4f, %3$.4f (radius %4$.0fm)</string>
+    <string name="owner_zones_remove">Remove</string>
+    <string name="owner_zones_set_zone">Set %1$s zone</string>
+    <string name="owner_zones_latitude">Latitude</string>
+    <string name="owner_zones_longitude">Longitude</string>
+    <string name="owner_zones_radius">Radius (meters)</string>
+    <string name="owner_zones_use_current_location">Use current location</string>
+    <string name="owner_zones_save_zone">Save %1$s</string>
+    <string name="owner_zones_home_label">Home</string>
+    <string name="owner_zones_work_label">Work</string>
+
+    <!-- Evidence -->
+    <string name="evidence_title">Evidence</string>
+    <string name="evidence_back">&lt;</string>
+    <string name="evidence_privacy_note">Photos and notes stay on this device, inside the encrypted database/app storage, until you choose to export and share them.</string>
+    <string name="evidence_take_photo">Take a photo in place</string>
+    <string name="evidence_add_note_label">Add a note</string>
+    <string name="evidence_save_note">Save note</string>
+    <string name="evidence_saved_count">Saved evidence (%1$d)</string>
+    <string name="evidence_photo_label">Photo: %1$s</string>
+    <string name="evidence_export_title">Export timeline as PDF</string>
+    <string name="evidence_protect_password">Protect export with a password</string>
+    <string name="evidence_password_label">Export password</string>
+    <string name="evidence_export_share_button">Export and share</string>
+    <string name="evidence_exported">Exported: %1$s</string>
+    <string name="evidence_password_protected_note">Password-protected exports are saved as a .nizhal-evidence file, not a plain PDF. See the README for how to decrypt it without this app if needed.</string>
+    <string name="evidence_share_chooser_title">Share evidence export</string>
+
+    <!-- App lock -->
+    <string name="app_locked">%1$s is locked</string>
+    <string name="unlock_button">Unlock</string>
+
+    <!-- Alert levels (localized display, used only in Home's alert list;
+         the underlying data-layer AlertLevel.displayName() stays English
+         since it also feeds the PDF evidence export, which intentionally
+         stays in a fixed language regardless of UI locale). -->
+    <string name="alert_level_none">No concern</string>
+    <string name="alert_level_note">Note</string>
+    <string name="alert_level_warning">Warning</string>
+    <string name="alert_level_urgent">Urgent</string>
+
+</resources>

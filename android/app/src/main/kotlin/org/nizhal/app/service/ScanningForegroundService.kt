@@ -191,6 +191,7 @@ class ScanningForegroundService : Service() {
         )
     }
 
+    @SuppressLint("MissingPermission")
     override fun onDestroy() {
         runCatching { scanner?.stopScan(scanCallback) }
         locationTracker.stop()

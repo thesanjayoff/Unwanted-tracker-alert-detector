@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Onboarding -->
+    <string name="onboarding_step1_title">%1$s என்ன செய்கிறது</string>
+    <string name="onboarding_step1_body">%1$s புளூடூத் இருப்பிடக் கண்காணிப்பு சாதனங்களை (AirTags, SmartTags மற்றும் இதுபோன்ற பிற சாதனங்கள்) செயலற்ற முறையில் கேட்டு, நீங்கள் செல்லும் இடமெல்லாம் தொடர்ந்து தோன்றும் ஒரு சாதனத்தைக் கண்டறிகிறது. இது மற்றவர்களைத் தீவிரமாகக் கண்காணிக்கவோ அடையாளம் காணவோ மாட்டாது -- அருகிலுள்ள சாதனங்கள் ஒலிபரப்பும் தகவலை மட்டுமே இது படிக்கிறது.</string>
+    <string name="onboarding_step2_title">இதற்கு என்ன தேவை, ஏன் தேவை</string>
+    <string name="onboarding_step2_body">கண்காணிப்பு சாதனங்களின் சிக்னலைக் கேட்க புளூடூத் அனுமதி தேவை. ஒரு சாதனம் வெறும் ஒரு முறை அருகில் இருந்ததா என்பதை மட்டுமல்லாமல், வெவ்வேறு இடங்களில் உங்களைப் பின்தொடர்ந்ததா என்பதை %1$s அறிய இருப்பிட அனுமதி தேவை. உங்களை எச்சரிக்க அறிவிப்பு அனுமதி தேவை. இந்தத் தரவு எதுவும் உங்கள் சாதனத்தை விட்டு வெளியே செல்வதில்லை.</string>
+    <string name="onboarding_step3_title">இதன் வரம்புகள் -- தயவுசெய்து இதைப் படிக்கவும்</string>
+    <string name="onboarding_step3_body">%1$s சில கண்காணிப்பு சாதனங்களைத் தவறவிடலாம் (தவறான எதிர்மறைகள்), குறிப்பாக இது இன்னும் அடையாளம் காணாத வகைகளில், மற்றும் பேருந்து அல்லது ரெயில் பயணங்களில் அதிகம் பாதிப்பில்லாத ஒன்றை சந்தேகத்திற்குரியதாகக் குறிக்கலாம் (தவறான நேர்மறைகள்). ஒவ்வொரு எச்சரிக்கையையும் சோதிக்க வேண்டிய ஒன்றாகவே கருதுங்கள், ஆதாரமாக அல்ல. அமைப்புகளில் எப்போது வேண்டுமானாலும் உணர்வுநிலையை மாற்றலாம்.</string>
+    <string name="onboarding_step4_title">நீங்கள் ஆபத்தில் இருந்தால்</string>
+    <string name="onboarding_step4_body">உங்களை ஒருவர் பின்தொடர்கிறார் என்று நீங்கள் நம்பினால் அல்லது உடனடி ஆபத்தில் இருந்தால், உங்கள் பாதுகாப்பே முதன்மையானது. இந்த செயலியில் உள்ள பாதுகாப்பு வழிகாட்டியைப் பார்க்கவும், மற்றும் வேறு எதையும் செய்வதற்கு முன் -- கண்டறிந்த சாதனத்தை முடக்குவதற்கு அல்லது அகற்றுவதற்கு முன்பும் -- காவல்துறையை (112) அல்லது ஆதரவு உதவி எண்ணை தொடர்பு கொள்ள பரிசீலிக்கவும்.</string>
+    <string name="onboarding_next">அடுத்து</string>
+    <string name="onboarding_continue_permissions">தொடரவும், அனுமதிகளைத் தேர்வு செய்யவும்</string>
+    <string name="onboarding_decline_note">எந்த அனுமதியையும் நிராகரித்தும் நீங்கள் %1$s-ஐ குறைந்த திறனில் தொடர்ந்து பயன்படுத்தலாம் -- என்ன மாறும் என்பதை அமைப்புகளில் பார்க்கவும்.</string>
+
+    <!-- Home -->
+    <string name="home_my_trackers">எனது கண்காணிப்பு சாதனங்கள்</string>
+    <string name="home_settings">அமைப்புகள்</string>
+    <string name="home_start_scanning">கண்காணிப்பைத் தொடங்கு</string>
+    <string name="home_stop_scanning">கண்காணிப்பை நிறுத்து</string>
+    <string name="home_false_alarm_note">%1$s சில கண்காணிப்பு சாதனங்களைத் தவறவிடலாம், மற்றும் பொதுப் போக்குவரத்தில் எப்போதாவது தவறான எச்சரிக்கையை எழுப்பலாம். எச்சரிக்கைகளை சோதிக்க வேண்டிய ஒன்றாகக் கருதுங்கள், ஆதாரமாக அல்ல.</string>
+    <string name="home_safety_guide_button">பாதுகாப்பு வழிகாட்டி &amp; உதவி மூலங்கள்</string>
+    <string name="home_recent_sightings_title">சமீபத்திய கண்டறிதல் இடங்கள்</string>
+    <string name="home_alert_history_title">எச்சரிக்கை வரலாறு</string>
+    <string name="home_no_alerts">இன்னும் எச்சரிக்கைகள் இல்லை.</string>
+    <string name="home_status_scanning">கண்காணிப்பு சாதனங்களுக்காக தேடுகிறது</string>
+    <string name="home_status_not_scanning">தேடவில்லை</string>
+    <string name="home_bluetooth_unavailable">புளூடூத் அனுமதி அல்லது புளூடூத் தற்போது கிடைக்கவில்லை -- உதவிக்கு அமைப்புகளைத் திறக்கவும்.</string>
+    <string name="home_no_location_sightings">இடம் குறிக்கப்பட்ட கண்டறிதல்கள் இன்னும் இல்லை.</string>
+
+    <!-- Alert detail -->
+    <string name="alert_detail_title">எச்சரிக்கை விவரங்கள்</string>
+    <string name="alert_detail_back">&lt;</string>
+    <string name="alert_detail_loading">ஏற்றுகிறது…</string>
+    <string name="alert_detail_confidence">நம்பகத்தன்மை: %1$d%% -- இது ஒரு மதிப்பீடு, உறுதி அல்ல.</string>
+    <string name="alert_detail_why_title">இந்த எச்சரிக்கை ஏன்</string>
+    <string name="alert_detail_explanation_bullet">• %1$s</string>
+    <string name="alert_detail_start_sweep">கண்டுபிடி: வழிகாட்டப்பட்ட தேடல்</string>
+    <string name="alert_detail_safety_guide">இந்த வகை சாதனத்திற்கான பாதுகாப்பு வழிகாட்டி</string>
+    <string name="alert_detail_evidence_export">ஆதாரம் &amp; ஏற்றுமதி</string>
+    <string name="alert_detail_is_yours_title">இது உங்களுடையதா அல்லது உங்களுக்குத் தெரிந்த ஒருவருடையதா?</string>
+    <string name="alert_detail_its_mine">இது எனதுதான்</string>
+    <string name="alert_detail_found_resolved">கண்டுபிடித்தேன் / தீர்க்கப்பட்டது</string>
+    <string name="alert_detail_marked_as">குறிக்கப்பட்டது: %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">அமைப்புகள்</string>
+    <string name="settings_back">&lt;</string>
+    <string name="settings_sensitivity_title">எச்சரிக்கை உணர்வுநிலை</string>
+    <string name="settings_sensitivity_body">\'உணர்வுள்ளது\' எச்சரிக்கைகளை விரைவில் எழுப்பும், ஆனால் அதிக தவறான எச்சரிக்கைகளுடன். \'கவனமானது\' வலுவான ஆதாரத்திற்காக காத்திருக்கும்.</string>
+    <string name="settings_sensitivity_conservative">கவனமானது</string>
+    <string name="settings_sensitivity_balanced">சமச்சீரானது</string>
+    <string name="settings_sensitivity_sensitive">உணர்வுள்ளது</string>
+    <string name="settings_retention_title">%1$s நாட்களுக்கு கண்டறிதல்களை வைத்திரு</string>
+    <string name="settings_retention_body">இந்த காலத்தைவிட பழையவை தானாக நீக்கப்படும், அந்த சாதனத்தை ஆதாரமாகக் குறித்திருந்தால் தவிர.</string>
+    <string name="settings_discreet_title">மறைமுக பயன்முறை</string>
+    <string name="settings_discreet_body">ஒரு நடுநிலையான செயலி பெயர்/சின்னத்தைக் காட்டி, பூட்டுத் திரையில் எச்சரிக்கை உள்ளடக்கத்தை மறைக்கும். உங்கள் தொலைபேசியை வேறொருவர் பார்க்கக்கூடிய சூழலில் பயனுள்ளது.</string>
+    <string name="settings_app_lock_title">செயலியைத் திறக்க பூட்டுத் திறப்பு தேவை</string>
+    <string name="settings_app_lock_body">உங்கள் சாதனத்தின் இருக்கும் திரைப் பூட்டை (கைரேகை/முகம்/பின்) பயன்படுத்துகிறது -- %1$s எந்த உயிரியல் தரவையும் படிக்காது, சேமிக்காது.</string>
+    <string name="settings_battery_title">பேட்டரி மேம்படுத்தல்</string>
+    <string name="settings_battery_body">சில தொலைபேசி நிறுவனங்கள் பின்னணி செயலிகளை கடுமையாக நிறுத்தும். கண்காணிப்பு எதிர்பாராமல் நிற்பது போல் தோன்றினால், %1$s-ஐ உங்கள் பேட்டரி அமைப்புகளில் கட்டுப்பாடு இல்லாமல் இயங்க அனுமதிக்கவும்.</string>
+    <string name="settings_battery_button">பேட்டரி அமைப்புகளைத் திற</string>
+    <string name="settings_danger_zone_title">ஆபத்தான பகுதி</string>
+    <string name="settings_clear_everything">எல்லாவற்றையும் இப்போது அழி</string>
+    <string name="settings_wipe_confirm_title">எல்லாவற்றையும் இப்போது அழிக்கவா?</string>
+    <string name="settings_wipe_confirm_body">இது இந்த சாதனத்தில் உள்ள அனைத்து கண்டறிதல்கள், எச்சரிக்கைகள் மற்றும் ஆதார குறிப்புகளையும் நிரந்தரமாக நீக்கும். இதை மீட்டெடுக்க முடியாது.</string>
+    <string name="settings_wipe_confirm_delete">எல்லாவற்றையும் அழி</string>
+    <string name="settings_wipe_confirm_cancel">ரத்துசெய்</string>
+    <string name="settings_demo_data_title">மாதிரி தரவை ஏற்று</string>
+    <string name="settings_demo_data_body">வன்பொருள் தேவையில்லை: உங்களைப் பின்தொடரும் ஒரு கண்காணிப்பியின் யதார்த்தமான எடுத்துக்காட்டையும், வீட்டில் மட்டுமே தோன்றும் ஒரு பாதிப்பில்லாத கண்காணிப்பியின் தனி எடுத்துக்காட்டையும் கொண்டு எச்சரிக்கை வரலாற்றையும் வரைபடத்தையும் நிரப்புகிறது -- நீங்கள் உண்மையான ஒன்றை சந்திப்பதற்கு முன் %1$s எப்படி இருக்கும் என்பதை பார்க்க.</string>
+    <string name="settings_demo_data_button">மாதிரி தரவை ஏற்று</string>
+    <string name="settings_demo_data_loaded">மாதிரி தரவு ஏற்றப்பட்டது.</string>
+
+    <!-- Manual sweep -->
+    <string name="sweep_title">வழிகாட்டப்பட்ட தேடல்</string>
+    <string name="sweep_back">&lt;</string>
+    <string name="sweep_time_remaining">மீதமுள்ள நேரம்: %1$d வி</string>
+    <string name="sweep_move_slowly">மெதுவாக நடக்கவும். சிக்னல் நிலையற்றது -- ஒரு வாசிப்பு மட்டும் அல்லாமல், தொடர்ந்து வலுவாகும் திசையில் நடக்கவும்.</string>
+    <string name="sweep_try_play_sound">ஒலியை இயக்க முயற்சி செய்</string>
+    <string name="sweep_play_sound_succeeded">ஒலி கோரப்பட்டது -- அருகில் கேளுங்கள்.</string>
+    <string name="sweep_play_sound_not_supported">இந்த வகை சாதனத்திற்கு பொது அறிவிக்கப்பட்ட உரிமையாளர் அல்லாத ஒலி முறை எதுவும் இல்லை. உற்பத்தியாளரின் சொந்த கண்டறிதல் செயலியை முயற்சிக்கவும்.</string>
+    <string name="sweep_play_sound_not_in_range">இந்த சாதனத்துடன் இணைக்க போதுமான அளவு சமீபத்தில் கேட்கப்படவில்லை -- தேடுவதைத் தொடரவும்.</string>
+    <string name="sweep_play_sound_failed">அதை ஒலிக்க வைக்க முடியவில்லை. இது ஒரு முயற்சி மட்டுமே, எல்லா சாதனங்களிலும் வேலை செய்யாமல் இருக்கலாம்.</string>
+    <string name="sweep_search_tips_title">தேடல் குறிப்புகள்</string>
+    <string name="sweep_search_tips_body">பாக்கெட்டுகள், பைகள் மற்றும் ஜாக்கெட் உள்தைகளை சரிபார்க்கவும். நீங்கள் சமீபத்தில் ஒரு வாகனத்தில் இருந்திருந்தால், இருக்கைகளின் கீழ், இருக்கை பாக்கெட்டுகளில், டிக்கியில், சக்கர அறைகளில், மற்றும் பம்பர்/நம்பர் பிளேட் பகுதியில், வாகனத்தின் உள்ளேயும் கீழேயும் சரிபார்க்கவும்.</string>
+    <string name="sweep_label_searching">தேடுகிறது…</string>
+    <string name="sweep_label_warmer">நெருக்கமாகிறது</string>
+    <string name="sweep_label_colder">தொலைவாகிறது</string>
+    <string name="sweep_label_steady">மாற்றமில்லை</string>
+
+    <!-- Safety guide -->
+    <string name="safety_title">பாதுகாப்பு வழிகாட்டி</string>
+    <string name="safety_back">&lt;</string>
+    <string name="safety_immediate_danger_title">நீங்கள் உடனடி ஆபத்தில் இருந்தால்</string>
+    <string name="safety_immediate_danger_body">இப்போதே 112-ஐ அழைக்கவும். இந்த செயலியில் உள்ள எதையும்விட உங்கள் உடல் பாதுகாப்பே முதன்மையானது -- ஒரு சாதனத்தை ஆராய்வதோ, ஆதாரம் தேடுவதோ அதற்குப் பின்னால்தான்.</string>
+    <string name="safety_call_112">112-ஐ அழைக்கவும்</string>
+    <string name="safety_before_disabling">சந்தேகத்திற்குரிய ஒரு சாதனத்தைத் தொடுவதற்கு அல்லது முடக்குவதற்கு முன்: அதை முதலில் ஆவணப்படுத்த (அந்த இடத்திலேயே புகைப்படங்கள், குறிப்புகள், ஆதாரத் திரையின் ஏற்றுமதி) மற்றும் ஆதரவு அல்லது காவல்துறையை தொடர்பு கொள்ள பரிசீலிக்கவும். சாதனத்தை முடக்குவது அல்லது அகற்றுவது அதை வைத்தவருக்கு அது கண்டறியப்பட்டது என்று எச்சரிக்கையாக இருக்கலாம்.</string>
+    <string name="safety_not_for_people">இந்த செயலி ஒரு நபரை அடையாளம் காணவோ கண்டுபிடிக்கவோ உதவ முடியாது -- புளூடூத் சிக்னல் அனுப்பும் சாதனங்களை மட்டுமே இது கையாளும். ஒரு குறிப்பிட்ட நபர் உங்களைப் பின்தொடர்கிறார் என்று நீங்கள் நம்பினால், அது ஆதரவு சேவைகள் மற்றும், பாதுகாப்பாக இருக்கும் இடத்தில், சட்ட அமலாக்கத்தின் விஷயம்.</string>
+    <string name="safety_india_resources_title">இந்திய உதவி மூலங்கள்</string>
+    <string name="safety_show_disabling_prompt">ஒரு குறிப்பிட்ட வகை சாதனத்தை முடக்குவதற்கான வழிகாட்டுதல் கீழே கிடைக்கும், ஆனால் தயவுசெய்து மேலே உள்ள அனைத்தையும் முதலில் படிக்கவும்.</string>
+    <string name="safety_show_disabling_button">மேலே உள்ளதைப் படித்துவிட்டேன் -- முடக்கும் வழிகாட்டுதலைக் காட்டு</string>
+    <string name="safety_disabling_title">முடக்கும் வழிகாட்டுதல்</string>
+    <string name="safety_status_official">ஒரு அரசாங்க மூலத்திற்கு எதிராக சரிபார்க்கப்பட்டது</string>
+    <string name="safety_status_ngo">அந்த அமைப்பின் சொந்தப் பக்கத்திலிருந்து, சுயாதீனமாக குறுக்கு சரிபார்க்கப்படவில்லை</string>
+    <string name="safety_status_unverified">சரிபார்க்கப்படாதது / முரண்பட்ட மூலங்கள் -- நம்பு முன் உறுதிப்படுத்தவும்</string>
+    <string name="safety_checked_on">%1$s -- சரிபார்க்கப்பட்ட நாள்: %2$s</string>
+    <string name="safety_disabling_apple">Apple சாதனங்களுக்கு (எ.கா. AirTag) பொதுவாக அகற்றக்கூடிய பேட்டரி இடம் உள்ளது -- உற்பத்தியாளரின் வழிமுறைகளின்படி பின்புறத்தைத் திருப்பி/திறந்து பேட்டரியை அகற்றவும். இது ஒலிபரப்பை நிறுத்தும் மற்றும் மேலும் கண்டறிய முடியாமல் செய்யும், ஆனால் அது வைத்தவர் Find My செயலியைப் பார்த்தால் அது கண்டறியப்பட்டது என்று அவருக்குத் தெரிந்துவிடும்.</string>
+    <string name="safety_disabling_google">பெரும்பாலான Google Find Hub Network சாதனங்களுக்கு அகற்றக்கூடிய பேட்டரி அல்லது ஒரு தனி முடக்கு பொத்தான் உள்ளது -- இது பிராண்டுக்கு பிராண்டு வேறுபடுவதால், உங்கள் சாதன மாடலுக்கான உற்பத்தியாளர் ஆவணத்தைச் சரிபார்க்கவும்.</string>
+    <string name="safety_disabling_samsung">Samsung SmartTag-களுக்கு பொதுவாக பின்புறத்தில் அகற்றக்கூடிய நாணயம்-செல் பேட்டரி இடம் உள்ளது. பேட்டரியை அகற்றுவது ஒலிபரப்பை நிறுத்தும்.</string>
+    <string name="safety_disabling_tile">Tile சாதனங்களுக்கு பொதுவாக அகற்றக்கூடிய பேட்டரி இடம் உள்ளது. இந்த செயலியில் Tile கண்டறிதல் இன்னும் சோதனை நிலையில் உள்ளது, மற்ற வகைகளைவிட குறைவான உறுதியுடையது.</string>
+    <string name="safety_disabling_generic">இந்த சாதனம் ஒரு பொதுவான, பல உற்பத்தியாளர்களுக்குமான சிக்னல் மூலம் மட்டுமே அடையாளம் காணப்பட்டது, எனவே இதன் குறிப்பிட்ட முடக்கும் முறை இந்த செயலிக்குத் தெரியாது. ஒரு பேட்டரி இடத்தைத் தேடவும், அல்லது சாதனத்திலிருந்து உற்பத்தியாளரை அடையாளம் கண்டு அவர்களின் ஆவணத்தைப் பார்க்கவும்.</string>
+
+    <!-- Owner & zones -->
+    <string name="owner_zones_title">எனது சாதனங்கள் &amp; பகுதிகள்</string>
+    <string name="owner_zones_back">&lt;</string>
+    <string name="owner_zones_known_title">அறியப்பட்ட &amp; உடைமையான சாதனங்கள்</string>
+    <string name="owner_zones_known_body">நீங்கள் வைத்திருக்கும் ஒரு சாதனத்தை, அல்லது தொடர்ந்து அருகில் இருக்கும் என எதிர்பார்க்கும் ஒரு நண்பர்/குடும்ப உறுப்பினரின் சாதனத்தை குறிக்கவும், அது எச்சரிக்கைகளில் இருந்து விலக்கப்படும்.</string>
+    <string name="owner_zones_marked_yours">உங்களுடையதாக குறிக்கப்பட்டது</string>
+    <string name="owner_zones_marked_known">அறியப்பட்டதாக குறிக்கப்பட்டது: %1$s</string>
+    <string name="owner_zones_not_reviewed">இன்னும் பரிசீலிக்கப்படவில்லை</string>
+    <string name="owner_zones_mine_button">எனது</string>
+    <string name="owner_zones_known_button">அறியப்பட்டது</string>
+    <string name="owner_zones_zones_title">வீடு &amp; பணியிட பகுதிகள்</string>
+    <string name="owner_zones_zones_body">இந்த பகுதிகளில் மட்டுமே கண்டறியப்படும் ஒரு சாதனம், உங்களைப் பின்தொடர்வதாக அல்லாமல் ஒரே இடத்தில் நிலையானதாக கருதப்படும்.</string>
+    <string name="owner_zones_zone_summary">%1$s: %2$.4f, %3$.4f (ஆரம் %4$.0fமீ)</string>
+    <string name="owner_zones_remove">அகற்று</string>
+    <string name="owner_zones_set_zone">%1$s பகுதியை அமை</string>
+    <string name="owner_zones_latitude">அட்சரேகை</string>
+    <string name="owner_zones_longitude">நீளரேகை</string>
+    <string name="owner_zones_radius">ஆரம் (மீட்டர்)</string>
+    <string name="owner_zones_use_current_location">தற்போதைய இடத்தைப் பயன்படுத்து</string>
+    <string name="owner_zones_save_zone">%1$s-ஐ சேமி</string>
+    <string name="owner_zones_home_label">வீடு</string>
+    <string name="owner_zones_work_label">பணியிடம்</string>
+
+    <!-- Evidence -->
+    <string name="evidence_title">ஆதாரம்</string>
+    <string name="evidence_back">&lt;</string>
+    <string name="evidence_privacy_note">நீங்கள் ஏற்றுமதி செய்து பகிரும் வரை, புகைப்படங்களும் குறிப்புகளும் இந்த சாதனத்தில், குறியாக்கம் செய்யப்பட்ட தரவுத்தளம்/செயலி சேமிப்பகத்திற்குள் மட்டுமே இருக்கும்.</string>
+    <string name="evidence_take_photo">அந்த இடத்திலேயே ஒரு புகைப்படம் எடு</string>
+    <string name="evidence_add_note_label">ஒரு குறிப்பைச் சேர்</string>
+    <string name="evidence_save_note">குறிப்பைச் சேமி</string>
+    <string name="evidence_saved_count">சேமிக்கப்பட்ட ஆதாரம் (%1$d)</string>
+    <string name="evidence_photo_label">புகைப்படம்: %1$s</string>
+    <string name="evidence_export_title">காலவரிசையை PDF ஆக ஏற்றுமதி செய்</string>
+    <string name="evidence_protect_password">ஏற்றுமதியை கடவுச்சொல்லுடன் பாதுகாக்கவும்</string>
+    <string name="evidence_password_label">ஏற்றுமதி கடவுச்சொல்</string>
+    <string name="evidence_export_share_button">ஏற்றுமதி செய்து பகிர்</string>
+    <string name="evidence_exported">ஏற்றுமதி செய்யப்பட்டது: %1$s</string>
+    <string name="evidence_password_protected_note">கடவுச்சொல் பாதுகாக்கப்பட்ட ஏற்றுமதிகள் ஒரு வெற்று PDF ஆக அல்லாமல், .nizhal-evidence கோப்பாக சேமிக்கப்படும். தேவைப்பட்டால் இந்த செயலி இல்லாமல் அதை எவ்வாறு திறக்க வேண்டும் என்பதை README-ல் பார்க்கவும்.</string>
+    <string name="evidence_share_chooser_title">ஆதார ஏற்றுமதியைப் பகிர்</string>
+
+    <!-- App lock -->
+    <string name="app_locked">%1$s பூட்டப்பட்டுள்ளது</string>
+    <string name="unlock_button">திறக்கவும்</string>
+
+    <!-- Alert levels -->
+    <string name="alert_level_none">கவலையில்லை</string>
+    <string name="alert_level_note">குறிப்பு</string>
+    <string name="alert_level_warning">எச்சரிக்கை</string>
+    <string name="alert_level_urgent">அவசரம்</string>
+
+</resources>
