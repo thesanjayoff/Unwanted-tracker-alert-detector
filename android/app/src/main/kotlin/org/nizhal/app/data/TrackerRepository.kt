@@ -108,6 +108,40 @@ class TrackerRepository(
         isKnown = false, // already filtered out above; kept false here since it's not re-checked per-row
     )
 
+    /**
+     * Inserts a sighting directly, bypassing BLE parsing, for an
+     * identity key the caller already knows -- used only by
+     * [org.nizhal.app.demo.DemoDataSeeder] so the UI has something to
+     * show on first run without real tracker hardware. Real sightings
+     * always go through [ingest] instead.
+     */
+    suspend fun seedSighting(
+        identityKey: String,
+        family: String,
+        timestamp: Double,
+        location: Location?,
+        rssi: Int,
+        motionState: String,
+    ) {
+        db.identityDao().upsertSeen(identityKey, family, timestamp)
+        db.sightingDao().insert(
+            SightingEntity(
+                identityKey = identityKey,
+                family = family,
+                state = "separated",
+                confidence = "confirmed",
+                timestamp = timestamp,
+                lat = location?.lat,
+                lon = location?.lon,
+                accuracyM = location?.accuracyM,
+                locationSource = location?.source,
+                rssi = rssi,
+                motionState = motionState,
+                batteryLevel = "unknown",
+            ),
+        )
+    }
+
     suspend fun registerOwner(identityKey: String, label: String) = db.identityDao().registerOwner(identityKey, label)
 
     suspend fun registerKnown(identityKey: String, label: String, expiryEpochSeconds: Double?) =
